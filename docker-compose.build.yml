@@ -1,0 +1,13 @@
+services:
+  build:
+    image: python:3.12-slim
+    container_name: container-build
+    user: "${UID_GID}"
+    working_dir: /app
+    volumes:
+      - ./src:/app/src:ro
+      - ./dist:/app/dist
+    command: >
+      sh -c "rm -rf dist/src && cp -r src dist/src &&
+             python -m compileall dist/src &&
+             echo 'BUILD OK: artefato gerado em dist/'"
